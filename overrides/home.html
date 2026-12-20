@@ -1,0 +1,42 @@
+{#- Home page: hero that says who, what, where and how to reach him in one screen. -#}
+{% extends "main.html" %}
+
+{% block container %}
+  {% set m = page.meta %}
+  <main class="tb-main" id="content">
+    <section class="tb-hero">
+      <figure class="tb-hero-media">
+        <img src="{{ m.hero_image }}" alt="{{ m.hero_alt }}" fetchpriority="high">
+      </figure>
+      <div class="tb-hero-text">
+        <p class="tb-kicker">{{ m.hero_kicker }}</p>
+        <h1>{{ m.hero_title }}</h1>
+        <p class="tb-lede">{{ m.hero_lede }}</p>
+        <div class="tb-actions">
+          <a class="tb-btn" href="#contact">Get in touch</a>
+          <a class="tb-btn tb-btn-ghost" href="{{ base_url }}/rental-instruments/">Rental instruments</a>
+        </div>
+        <p class="tb-quick">
+          <a href="tel:{{ config.extra.phone_link }}">{{ config.extra.phone }}</a>
+          <span aria-hidden="true">·</span>
+          <a href="mailto:{{ config.extra.email }}">{{ config.extra.email }}</a>
+        </p>
+      </div>
+    </section>
+
+    <div class="tb-body">
+      {{ page.content }}
+    </div>
+
+    <section class="tb-about" id="about">
+      <img src="{{ m.about_image }}" alt="{{ m.about_alt }}" loading="lazy">
+      <div>
+        <h2>About Thomas</h2>
+        <p>As a professional harpsichordist and organist, I want to sit down at an instrument that feels effortless to play: one that does not get in the way of musicality, but fosters it and inspires creativity. In working on these instruments, I strive to bring them to that level for every performer.</p>
+        <p>I received my Master's in harpsichord performance from the Longy School of Music in 2014, and I have trained and worked in various harpsichord shops in the US. I am based in Providence, RI, between Boston and New York.</p>
+        {#- TODO: move the CV into docs/assets/ before the Wix site closes (C7). -#}
+        <p><a href="https://www.bowersharpsichords.com/_files/ugd/59c3e9_d12635afd672484f86bc3615c360cda4.pdf">Download my CV (PDF)</a></p>
+      </div>
+    </section>
+  </main>
+{% endblock %}

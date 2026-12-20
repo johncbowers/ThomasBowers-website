@@ -1,0 +1,46 @@
+# Zensical configuration for Thomas Bowers Early Keyboards.
+# Build:   .venv/bin/zensical build --clean   (output goes to public/)
+# Preview: .venv/bin/zensical serve           (http://localhost:8000)
+
+[project]
+site_name = "Thomas Bowers Early Keyboards"
+site_url = "https://www.bowersharpsichords.com/"
+site_description = "Harpsichord and early keyboard tuning, technical work and instrument rentals. Based in Providence, RI, serving New England and New York City."
+site_author = "Thomas Bowers"
+copyright = "© Thomas Bowers"
+docs_dir = "docs"
+site_dir = "public"
+
+nav = [
+  { "Home" = "index.md" },
+  { "Rental instruments" = "rental-instruments.md" },
+]
+
+extra_css = ["stylesheets/site.css"]
+# look.js exists only while we choose a design: it adds the A/B/C switcher. Remove it after the choice.
+extra_javascript = ["javascripts/look.js"]
+
+[project.extra]
+# While the site is only a preview on github.io, keep search engines from indexing it. Set to false at launch.
+preview = true
+business = "Thomas Bowers Early Keyboards"
+phone = "(850) 339-8640"
+phone_link = "+18503398640"
+email = "bowersharpsichords@gmail.com"
+city = "Providence"
+region = "RI"
+area_served = "New England and New York City"
+# Contact form endpoint. TODO: create the form-service account (see knowledge/tech.md) and paste its URL here.
+form_action = ""
+
+[project.theme]
+custom_dir = "overrides"
+language = "en"
+font = false
+features = []
+
+[project.markdown_extensions]
+attr_list = {}
+md_in_html = {}
+def_list = {}
+toc = { permalink = false }

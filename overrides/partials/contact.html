@@ -1,0 +1,29 @@
+{#- Contact section, shown on every page. The form posts to an outside form service (config.extra.form_action). -#}
+<section class="tb-contact" id="contact">
+  <div class="tb-contact-intro">
+    <h2>Get in touch</h2>
+    <p>Tell me about your instrument, the date and the place, and I'll get back to you.</p>
+    <p class="tb-contact-direct">
+      <a href="tel:{{ config.extra.phone_link }}">{{ config.extra.phone }}</a><br>
+      <a href="mailto:{{ config.extra.email }}">{{ config.extra.email }}</a>
+    </p>
+  </div>
+  <form class="tb-form" method="POST" action="{{ config.extra.form_action or '#' }}" data-form-ready="{{ 'yes' if config.extra.form_action else 'no' }}">
+    <label><span>Name</span> <input name="name" autocomplete="name" required></label>
+    <label><span>Email</span> <input type="email" name="email" autocomplete="email" required></label>
+    <label><span>Phone <span class="tb-opt">(optional)</span></span> <input type="tel" name="phone" autocomplete="tel"></label>
+    <label><span>What do you need?</span>
+      <select name="topic">
+        <option>Tuning</option>
+        <option>Repair or technical work</option>
+        <option>Instrument rental</option>
+        <option>Something else</option>
+      </select>
+    </label>
+    <label class="tb-wide"><span>Instrument, date and place <span class="tb-opt">(if you know)</span></span> <input name="details" placeholder="e.g. Italian harpsichord, 12 May, Providence"></label>
+    <label class="tb-wide"><span>Message</span> <textarea name="message" rows="4" required></textarea></label>
+    {#- Honeypot: hidden from people, filled in by spam bots. -#}
+    <label class="tb-hp" aria-hidden="true">Leave this empty <input name="_gotcha" tabindex="-1" autocomplete="off"></label>
+    <button class="tb-btn" type="submit">Send message</button>
+  </form>
+</section>
