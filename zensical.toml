@@ -35,6 +35,7 @@ form_action = ""
 
 [project.theme]
 custom_dir = "overrides"
+favicon = "favicon.svg"
 language = "en"
 font = false
 features = []

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Harpsichord with lid open, side view. Drawn for this site, 2026-12-20. Colors: concert look; change with the chosen look. -->
+  <rect width="64" height="64" rx="14" fill="#14161c"/>
+  <path d="M8 29 L51 9 L54 13.5 L17 29 Z" fill="#c9a45c"/>
+  <rect x="6" y="29" width="52" height="11" rx="1.5" fill="#c9a45c"/>
+  <rect x="10" y="40" width="5" height="14" fill="#c9a45c"/>
+  <rect x="49" y="40" width="5" height="14" fill="#c9a45c"/>
+</svg>
